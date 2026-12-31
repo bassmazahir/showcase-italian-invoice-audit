@@ -1,0 +1,42 @@
+"""Public data contract for the Italian FatturaPA Three-Way Match workflow.
+
+Production XML parsing, PO/GRN matching, and exception rules are maintained
+in a private repository and omitted from this preview.
+"""
+
+from dataclasses import dataclass
+from datetime import date
+from typing import Literal
+
+MatchExceptionType = Literal[
+    "PRICE_MISMATCH",
+    "QTY_MISMATCH",
+    "MISSING_GOODS_RECEIPT",
+    "DUPLICATE_INVOICE",
+]
+ConfidenceLevel = Literal["HIGH", "MEDIUM"]
+
+
+@dataclass(frozen=True)
+class InvoiceMatchFinding:
+    supplier_vat: str
+    supplier_name: str
+    invoice_id: str
+    po_ref: str | None
+    exception_type: MatchExceptionType
+    invoiced_eur: float
+    expected_eur: float
+    variance_eur: float
+    confidence: ConfidenceLevel
+    invoice_date: date
+
+
+def run_invoice_three_way_audit(
+    invoices_archive_path: str,
+    orders_export_path: str,
+    receipts_export_path: str,
+) -> list[InvoiceMatchFinding]:
+    """Run three-way match checks across FatturaPA XML invoices, POs, and GRNs."""
+    raise NotImplementedError(
+        "Private commercial engine. Request a sample report or internal license."
+    )
